@@ -1,0 +1,6 @@
+DBKS Deployment :
+Release Pipeline : make sure to select this service connection DDEProdRGConnect in the Key vault task.
+ 
+AKS deployment :
+Build Pipeline - select DDEProdRGConnect connection name in a container registry task (both build image & push image task).
+Release Pipeline : make sure the deploy task has mapped to the appropriate Service connection or not If its empty, please select correct service connection (711EntSub-RG-Prod-APIC or 711API-RG-Prod-AISA).

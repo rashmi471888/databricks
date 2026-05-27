@@ -1,0 +1,32 @@
+1-job -(DBKS_PROD_POS-FUEL-DEX-GRADES - Databricks (azuredatabricks.net)) streaming job 
+
+ Error log - Caused by: org.apache.spark.SparkException: Job aborted due to stage failure: Task 95 in stage 5.0 failed 4 times, most recent failure: Lost task 95.3 in stage 5.0 (TID 312) (172.19.76.123 executor 13): ExecutorLostFailure (executor 13 exited caused by one of the running tasks) Reason: Executor heartbeat timed out after 250852 ms
+
+resolve -Kindly add/update the cluster properties and keep the remaining properties as well.
+
+spark.executor.heartbeatInterval 10000000
+spark.network.timeout 10000000
+
+
+2- Error log - "The specified path already exists.", 409, PUT,
+https://ddeg2proddlake001.dfs.core.windows.net/source/RAW_DATA/NCS/NCS_Temp_Files/TDF_20240201/part-00000-cbbda683-8407-47a7-9766-a11d18617da9-c000.csv.gz?resource=file&timeout=90, PathAlreadyExists,
+@DIST-DDE-DevOps-Team Kindly revert the “digital.logistics_trans_promo_sales_NCS” table version to 657 as part of this job failure.
+Command to be executed:  RESTORE TABLE digital.logistics_trans_promo_sales_NCS TO VERSION AS OF 657
+
+3-The dag dependent dbks job got succeeded, post retriggered.
+
+ Error log - error while preparing the cluster for the job. Cause: INVALID_PARAMETER_VALUE: For Workspace init scripts, the destination field cannot contain leading or trailing whitespace.
+Reason – databricks job has failed due to Invalid INIT script path.
+Resolution – Worked with DevOps team for removing space in INIT script path and Retriggered the job.
+Environment – No
+Root cause category – EDP - Deployment issue.
+Root cause reason – Missing Init Script.
+
+4-The DAG dependent Databricks(DBKS_PROD_CRM_PERSONALIZATION_RESPONSE_TABLE_AUTOMATION) job got failed due to below error log.
+
+Error log - FileNotFoundError: [Errno 2] No such file or directory: '/dbfs/mnt/crm-7cast-data/7Exp/personalization/archived_dimension/insert-Fuel_Feb2024_W1_Weekly_Savings_FCPG_11_20240206213823.json'
+
+Root cause reason-The job failed during the deployment and we’ve fixed it by adding a depending folder in the blob. The adhoc run completed successfully after the fix. I also added the job details in the orchestration sheet.
+storage account: ddeproddatastorage
+container: crm-7cast-data
+folder: /7Exp/personalization/archived_dimension/

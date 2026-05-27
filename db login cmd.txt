@@ -1,0 +1,109 @@
+ az login
+To sign in, use a web browser to open the page https://microsoft.com/devicelogin and enter the code BAK4UQDET to authenticate.
+The following tenants require Multi-Factor Authentication (MFA). Use 'az login --tenant TENANT_ID' to explicitly login to a tenant.
+94e72c24-487f-4c86-b903-26f3307b5991 '711API'
+[
+  {
+    "cloudName": "AzureCloud",
+    "homeTenantId": "9356ab53-e6a3-4b3e-ae06-a65cdaf3b31e",
+    "id": "ee691273-18af-4600-bc24-eb6768bf9cfa",
+    "isDefault": true,
+    "managedByTenants": [
+      {
+        "tenantId": "2f4a9838-26b7-47ee-be60-ccc1fdec5953"
+      }
+    ],
+    "name": "Enterprise Subscription",
+    "state": "Enabled",
+    "tenantId": "9356ab53-e6a3-4b3e-ae06-a65cdaf3b31e",
+    "user": {
+      "name": "rrai3014@7-11.com",
+      "type": "user"
+    }
+  },
+  {
+    "cloudName": "AzureCloud",
+    "homeTenantId": "9356ab53-e6a3-4b3e-ae06-a65cdaf3b31e",
+    "id": "fc120047-cc25-4115-bb30-830a4945ec06",
+    "isDefault": false,
+    "managedByTenants": [
+      {
+        "tenantId": "2f4a9838-26b7-47ee-be60-ccc1fdec5953"
+      }
+    ],
+    "name": "Enterprise Dev/Test Subscription",
+    "state": "Enabled",
+    "tenantId": "9356ab53-e6a3-4b3e-ae06-a65cdaf3b31e",
+    "user": {
+      "name": "rrai3014@7-11.com",
+      "type": "user"
+    }
+  },
+  {
+    "cloudName": "AzureCloud",
+    "homeTenantId": "9356ab53-e6a3-4b3e-ae06-a65cdaf3b31e",
+    "id": "0c8ee94f-e9a1-4b8a-8bf5-12845b6c165b",
+    "isDefault": false,
+    "managedByTenants": [
+      {
+        "tenantId": "2f4a9838-26b7-47ee-be60-ccc1fdec5953"
+      }
+    ],
+    "name": "Dev/Test Subscription",
+    "state": "Enabled",
+    "tenantId": "9356ab53-e6a3-4b3e-ae06-a65cdaf3b31e",
+    "user": {
+      "name": "rrai3014@7-11.com",
+      "type": "user"
+    }
+  }
+]
+
+Warning Production!
+root@MSPL-DDEFTP-A01 ~ # az keyvault secret show --name ED-PROD-ORACLE-OFAP-DB-PASSWORD --vault-name KVAULT-DDE-PROD-01 --query value -o tsv
+M0ntr3al_gun15
+
+Warning Production!
+root@MSPL-DDEFTP-A01 ~ # az keyvault secret show --name ED-PROD-ORACLE-OFAP-DB-USER --vault-name KVAULT-DDE-PROD-01 --query value -o tsv
+SA_DDE_EBS_D_READER
+
+
+Warning Production!
+root@MSPL-DDEFTP-A01 ~ #
+
+Warning Production!
+root@MSPL-DDEFTP-A01 ~ # az keyvault secret set --subscription ee691273-18af-4600-bc24-eb6768bf9cfa --name ED-PROD-ORACLE-OFAP-DB-PASSWORD --value 'M0ntr3al_gun10' --vault-name KVAULT-DDE-PROD-01
+{
+  "attributes": {
+    "created": "2024-05-12T13:40:42+00:00",
+    "enabled": true,
+    "expires": null,
+    "notBefore": null,
+    "recoveryLevel": "Recoverable",
+    "updated": "2024-05-12T13:40:42+00:00"
+  },
+  "contentType": null,
+  "id": "https://kvault-dde-prod-01.vault.azure.net/secrets/ED-PROD-ORACLE-OFAP-DB-PASSWORD/c725ffb2dccd4595926668eee9ab8f01",
+  "kid": null,
+  "managed": null,
+  "name": "ED-PROD-ORACLE-OFAP-DB-PASSWORD",
+  "tags": {
+    "file-encoding": "utf-8"
+  },
+  "value": "M0ntr3al_gun10"
+}
+
+Warning Production!
+root@MSPL-DDEFTP-A01 ~ # az keyvault secret show --name ED-PROD-ORACLE-OFAP-DB-USER --vault-name KVAULT-DDE-PROD-01 --query value -o tsv                     SA_DDE_EBS_D_READER
+
+Warning Production!
+root@MSPL-DDEFTP-A01 ~ # az keyvault secret show --name ED-PROD-ORACLE-OFAP-DB-PASSWORD --vault-name KVAULT-DDE-PROD-01 --query value -o tsv                 M0ntr3al_gun10
+
+Warning Production!
+root@MSPL-DDEFTP-A01 ~ #
+
+========================================================================================================================================================================================================================================================================================================================
+
+1=> To update the password - az keyvault secret set --subscription ee691273-18af-4600-bc24-eb6768bf9cfa --name ED-PROD-ORACLE-OFAP-DB-PASSWORD --value 'M0ntr3al_gun10' --vault-name KVAULT-DDE-PROD-01
+
+2=> To see the password -az keyvault secret show --name ED-PROD-ORACLE-OFAP-DB-USER --vault-name KVAULT-DDE-PROD-01 --query value -o tsv 
